@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C Compiler — CodeSpace</title>
+  <meta name="description" content="Write, compile and run C programs online in an interactive terminal. scanf() waits for your input, just like a real console.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+
+  <!-- Makes the page cross-origin isolated (needed for the live terminal). Must stay the first script. -->
+  <script src="coi-serviceworker.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/editor.css">
+
+  <!--
+    CodeMirror 6 from the jsDelivr CDN, with NO build step.
+    Every package is listed exactly once, so all of them share one copy of @codemirror/state.
+    Versions are pinned (checked against the upstream release tags) so the site can't break
+    when a new version is published. Future language pages (python.html ...) copy this block.
+  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "@codemirror/state": "https://cdn.jsdelivr.net/npm/@codemirror/state@6.6.0/dist/index.js",
+      "@codemirror/view": "https://cdn.jsdelivr.net/npm/@codemirror/view@6.41.0/dist/index.js",
+      "@codemirror/language": "https://cdn.jsdelivr.net/npm/@codemirror/language@6.12.3/dist/index.js",
+      "@codemirror/commands": "https://cdn.jsdelivr.net/npm/@codemirror/commands@6.10.3/dist/index.js",
+      "@codemirror/autocomplete": "https://cdn.jsdelivr.net/npm/@codemirror/autocomplete@6.20.1/dist/index.js",
+      "@codemirror/lang-cpp": "https://cdn.jsdelivr.net/npm/@codemirror/lang-cpp@6.0.3/dist/index.js",
+      "@lezer/common": "https://cdn.jsdelivr.net/npm/@lezer/common@1.5.2/dist/index.js",
+      "@lezer/lr": "https://cdn.jsdelivr.net/npm/@lezer/lr@1.4.8/dist/index.js",
+      "@lezer/highlight": "https://cdn.jsdelivr.net/npm/@lezer/highlight@1.2.3/dist/index.js",
+      "@lezer/cpp": "https://cdn.jsdelivr.net/npm/@lezer/cpp@1.1.5/dist/index.js",
+      "style-mod": "https://cdn.jsdelivr.net/npm/style-mod@4.1.3/src/style-mod.js",
+      "w3c-keyname": "https://cdn.jsdelivr.net/npm/w3c-keyname@2.2.8/index.js",
+      "crelt": "https://cdn.jsdelivr.net/npm/crelt@1.0.6/index.js",
+      "@marijn/find-cluster-break": "https://cdn.jsdelivr.net/npm/@marijn/find-cluster-break@1.0.2/src/index.js"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@codemirror/state@6.6.0/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@codemirror/view@6.41.0/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@codemirror/language@6.12.3/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@codemirror/commands@6.10.3/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@codemirror/autocomplete@6.20.1/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@codemirror/lang-cpp@6.0.3/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@lezer/common@1.5.2/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@lezer/lr@1.4.8/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@lezer/highlight@1.2.3/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@lezer/cpp@1.1.5/dist/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/style-mod@4.1.3/src/style-mod.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/w3c-keyname@2.2.8/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/crelt@1.0.6/index.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@marijn/find-cluster-break@1.0.2/src/index.js">
+
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="app-page">
+
+  <header class="site-header app-header">
+    <div class="app-wrap header-inner">
+      <a class="back-link" href="index.html" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Home</span>
+      </a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <h1 class="page-title">C Compiler</h1>
+      <span class="lang-pill" title="Programming language">C</span>
+      <span class="compiler-chip" id="compiler-chip" title="A C compiler written in JavaScript that produces WebAssembly and runs in your browser (not GCC)">C → WebAssembly</span>
+    </div>
+  </header>
+
+  <p class="legacy-warning" id="legacy-warning" hidden>
+    This browser is too old for the compiler page. Please update it or open the site in a recent version of Chrome, Edge, Firefox or Safari.
+  </p>
+  <noscript><p class="legacy-warning">JavaScript is required to edit and run code. Please enable it and reload.</p></noscript>
+
+  <div class="toolbar" role="toolbar" aria-label="Code actions">
+    <div class="app-wrap toolbar-inner">
+      <button class="btn btn-run" id="run-btn" type="button" title="Run code (Ctrl+Enter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>
+        <span>Run Code</span>
+      </button>
+      <button class="btn btn-stop" id="stop-btn" type="button" title="Stop the running program (Ctrl+C in the terminal)" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        <span>Stop</span>
+      </button>
+      <button class="btn" id="eof-btn" type="button" title="Send end-of-input (Ctrl+D)" disabled>
+        <span>EOF</span>
+      </button>
+      <button class="btn" id="download-btn" type="button" title="Download your code as main.c">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        <span>Download</span>
+      </button>
+      <button class="btn" id="reset-btn" type="button" title="Restore the starter program">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Reset</span>
+      </button>
+      <button class="btn" id="clear-btn" type="button" data-action="clear-output" aria-label="Clear terminal" title="Clear the terminal screen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+        <span class="lbl-full">Clear Terminal</span><span class="lbl-short">Clear</span>
+      </button>
+      <span class="toolbar-hint">Ctrl + Enter to run · Ctrl + C to stop</span>
+    </div>
+  </div>
+
+  <main class="app-wrap workspace" id="main">
+
+    <section class="editor-panel" aria-labelledby="editor-title">
+      <div class="editor-head">
+        <span id="editor-title">main.c</span>
+        <span class="kbd-hint">C · 4-space indent</span>
+      </div>
+      <p class="notice" id="editor-notice" role="status" hidden></p>
+      <div class="editor-host" id="editor"></div>
+    </section>
+
+    <div class="side">
+      <section class="panel output-panel" aria-label="Results">
+        <div class="panel-head">
+          <div class="tabs" role="tablist" aria-label="Result views">
+            <button class="tab" id="tab-output" type="button" role="tab" aria-selected="true" aria-controls="pane-output">Terminal</button>
+            <button class="tab" id="tab-compiler" type="button" role="tab" aria-selected="false" aria-controls="pane-compiler" tabindex="-1">Compiler<span class="tab-badge" id="compiler-badge" hidden></span></button>
+          </div>
+          <button class="btn btn-small" type="button" data-action="clear-output" aria-label="Clear terminal">Clear</button>
+        </div>
+
+        <div class="status-bar" role="status" aria-live="polite">
+          <span class="status-pill" id="status-pill" data-state="ready"><span class="dot" aria-hidden="true"></span><span id="status-label">Ready</span></span>
+          <span class="status-detail" id="status-detail"></span>
+          <span class="status-meta" id="status-meta"></span>
+        </div>
+
+        <div class="output-body">
+          <div id="pane-output" role="tabpanel" aria-labelledby="tab-output">
+            <div id="terminal" class="term-host" tabindex="-1"></div>
+          </div>
+          <div id="pane-compiler" role="tabpanel" aria-labelledby="tab-compiler" tabindex="0" hidden>
+            <p class="placeholder" id="compiler-empty">Compiler warnings and errors appear here.</p>
+            <pre class="console" id="compiler-text" hidden></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/main.js" defer></script>
+  <script nomodule>document.getElementById("legacy-warning").hidden = false;</script>
+  <script type="module">
+    // The page composes two independent parts: the editor and the runner.
+    import { initCEditor } from "./assets/js/c-editor.js";
+    import { initRunner } from "./assets/js/c-runner.js";
+
+    let editor = null;
+    const runner = initRunner({ getSource: () => (editor ? editor.getValue() : "") });
+    initCEditor({ onRun: () => runner.run() })
+      .then((created) => { editor = created; })
+      .catch((error) => console.error("[c.html] Editor failed to start:", error));
+  </script>
+</body>
+</html>

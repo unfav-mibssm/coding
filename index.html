@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeSpace — Code. Run. Create.</title>
+  <meta name="description" content="Your coding playground. Write code, execute it and explore programming languages — right in your browser.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <noscript><style>.search, .nav-toggle { display: none !important; }</style></noscript>
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CodeSpace home">
+        <img src="assets/images/logo.svg" alt="" width="28" height="28">
+        <span data-site-name>CodeSpace</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="#languages">Languages</a>
+        <a href="c.html">C Compiler</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title">Code. Run. Create.</h1>
+        <p class="lead">Your coding playground. Write code, execute it and explore programming languages — right in your browser.</p>
+
+        <div class="search" role="search">
+          <label class="visually-hidden" for="lang-search">Search programming languages</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="lang-search" type="search" placeholder="Search languages (e.g. Python, SQL)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="lang-grid">
+        </div>
+      </div>
+    </section>
+
+    <section class="languages" id="languages" aria-labelledby="languages-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="languages-title">Choose a programming language</h2>
+          <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <ul class="lang-grid" id="lang-grid">
+
+          <li class="lang-item" data-name="C" data-keywords="c language gcc compiler">
+            <a class="lang-card is-available" href="c.html">
+              <span class="lang-top">
+                <span class="lang-icon" aria-hidden="true">C</span>
+                <span class="badge badge-available">Available</span>
+              </span>
+              <span>
+                <span class="lang-name">C</span>
+                <span class="lang-desc">Write, compile and run C programs online.</span>
+              </span>
+            </a>
+          </li>
+
+          <li class="lang-item" data-name="Python" data-keywords="python py">
+            <div class="lang-card is-soon">
+              <span class="lang-top">
+                <span class="lang-icon" aria-hidden="true">Py</span>
+                <span class="badge badge-soon">Coming Soon</span>
+              </span>
+              <span>
+                <span class="lang-name">Python</span>
+                <span class="lang-desc">Run Python scripts and explore the basics.</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="lang-item" data-name="C++" data-keywords="c++ cpp plus">
+            <div class="lang-card is-soon">
+              <span class="lang-top">
+                <span class="lang-icon" aria-hidden="true">C++</span>
+                <span class="badge badge-soon">Coming Soon</span>
+              </span>
+              <span>
+                <span class="lang-name">C++</span>
+                <span class="lang-desc">Compile and run modern C++ programs.</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="lang-item" data-name="JavaScript" data-keywords="javascript js script node">
+            <div class="lang-card is-soon">
+              <span class="lang-top">
+                <span class="lang-icon" aria-hidden="true">JS</span>
+                <span class="badge badge-soon">Coming Soon</span>
+              </span>
+              <span>
+                <span class="lang-name">JavaScript</span>
+                <span class="lang-desc">Try JavaScript snippets right in the browser.</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="lang-item" data-name="Java" data-keywords="java jvm">
+            <div class="lang-card is-soon">
+              <span class="lang-top">
+                <span class="lang-icon" aria-hidden="true">Jv</span>
+                <span class="badge badge-soon">Coming Soon</span>
+              </span>
+              <span>
+                <span class="lang-name">Java</span>
+                <span class="lang-desc">Write and run Java classes online.</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="lang-item" data-name="HTML" data-keywords="html markup web page">
+            <div class="lang-card is-soon">
+              <span class="lang-top">
+                <span class="lang-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span class="badge badge-soon">Coming Soon</span>
+              </span>
+              <span>
+                <span class="lang-name">HTML</span>
+                <span class="lang-desc">Edit markup and preview the page live.</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="lang-item" data-name="CSS" data-keywords="css style styles web design">
+            <div class="lang-card is-soon">
+              <span class="lang-top">
+                <span class="lang-icon" aria-hidden="true">{ }</span>
+                <span class="badge badge-soon">Coming Soon</span>
+              </span>
+              <span>
+                <span class="lang-name">CSS</span>
+                <span class="lang-desc">Style a page and see changes instantly.</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="lang-item" data-name="PHP" data-keywords="php web server">
+            <div class="lang-card is-soon">
+              <span class="lang-top">
+                <span class="lang-icon" aria-hidden="true">php</span>
+                <span class="badge badge-soon">Coming Soon</span>
+              </span>
+              <span>
+                <span class="lang-name">PHP</span>
+                <span class="lang-desc">Run PHP scripts without any setup.</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="lang-item" data-name="SQL" data-keywords="sql database query data">
+            <div class="lang-card is-soon">
+              <span class="lang-top">
+                <span class="lang-icon" aria-hidden="true">SQL</span>
+                <span class="badge badge-soon">Coming Soon</span>
+              </span>
+              <span>
+                <span class="lang-name">SQL</span>
+                <span class="lang-desc">Practise queries on sample data.</span>
+              </span>
+            </div>
+          </li>
+
+        </ul>
+
+        <p class="empty-state" id="empty-state" hidden>No languages match your search. Try a different name.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span data-site-name>CodeSpace</span> is a free, browser-based coding playground. Code runs on an external, isolated compiler service — never on this website.</p>
+      <p>&copy; <span id="year">2026</span> <span data-site-name>CodeSpace</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

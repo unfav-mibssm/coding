@@ -1,5 +1,5 @@
 /* ==========================================================================
-   editor.css — layout and components for code-editor pages (c.html, and all
+   editor.css - MIBSAM - layout and components for code-editor pages (c.html, and all
    future language pages). Colours and fonts come from the tokens in main.css.
    ========================================================================== */
 
